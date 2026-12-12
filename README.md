@@ -8,7 +8,7 @@ Flutter ve Firebase ile yazılmış bir alışveriş uygulaması demosu: e-posta
   <img src="docs/screenshots/favourites.png" alt="Favoriler" width="240">
 </p>
 
-> Görsellerdeki boş ürün resimleri yer tutucudur; bkz. [Ürün görselleri](#ürün-görselleri).
+> Ekran görüntüleri ürün görselleri eklenmeden önce alındı; bkz. [Ürün görselleri](#ürün-görselleri).
 
 ## Özellikler
 
@@ -130,7 +130,16 @@ Kategori listesi [`lib/models/ProductFilter.dart`](lib/models/ProductFilter.dart
 
 ### Ürün görselleri
 
-`images` alanı `https://` ile başlıyorsa görsel internetten yüklenir. Aksi halde aynı adlı dosya `assets/products/` klasöründe aranır. Depoda ürün görseli bulunmadığı için, dosyaları ekleyene kadar yer tutucu görünür.
+`images` alanı `https://` ile başlıyorsa görsel o adresten yüklenir. Dosya adı ise önce [`product_image_cdn.dart`](lib/shared/components/product_image_cdn.dart) içindeki CDN listesinde, sonra `assets/products/` klasöründe aranır; ikisinde de yoksa yer tutucu görünür.
+
+CDN görselleri demo amaçlı temsili fotoğraflardır, gerçek ürünlerin kendisi değildir:
+
+| Görsel | Kaynak | Lisans |
+|---|---|---|
+| Kulaklık, ayakkabılar, elbise | [DummyJSON](https://dummyjson.com) | Demo verisi |
+| [DualShock 4](https://commons.wikimedia.org/wiki/File:DualShock_4.jpg), [PS4](https://commons.wikimedia.org/wiki/File:PS4-Console-wDS4.png), [eldiven](https://commons.wikimedia.org/wiki/File:Gfp-cycling-gloves.jpg) | Wikimedia Commons | Kamu malı |
+| [Yağmurluk](https://commons.wikimedia.org/wiki/File:Raincoat_MET_1986.123_F.jpg) | The Met, Wikimedia Commons | CC0 |
+| [Pantolon](https://commons.wikimedia.org/wiki/File:Broek_van_wit_keperkatoen,_objectnr_72797.JPG) | Wikimedia Commons (yükleyen kurum dosya sayfasında) | CC BY-SA 3.0 |
 
 ## Çalıştırma
 
