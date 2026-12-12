@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:onstore/shared/components/product_image_cdn.dart';
 
-/// Ürün görseli: `http(s)` adresleri internetten, diğer değerler
-/// `assets/products/` içindeki aynı adlı dosyadan yüklenir.
+/// Ürün görseli: `http(s)` adresleri ve CDN karşılığı olan dosya adları
+/// internetten, diğer değerler `assets/products/` içinden yüklenir.
 /// Görsel bulunamazsa yer tutucu gösterilir.
 class ProductImage extends StatelessWidget {
   const ProductImage(this.source, {Key? key}) : super(key: key);
@@ -20,9 +21,15 @@ class ProductImage extends StatelessWidget {
       return _placeholder();
     }
 
-    if (value.startsWith('http://') || value.startsWith('https://')) {
-      return Image.network(value,
-          fit: BoxFit.scaleDown, errorBuilder: onError);
+    final url = value.startsWith('http://') || value.startsWith('https://')
+        ? value
+        : cdnUrlFor(value);
+    if (url != null) {
+      // Wikimedia, istemcinin kendini tanıtmasını istiyor.
+      return Image.network(url,
+          headers: const {'User-Agent': 'OnStoreDemo/1.0'},
+          fit: BoxFit.scaleDown,
+          errorBuilder: onError);
     }
     return Image.asset('$assetFolder${value.split('/').last}',
         fit: BoxFit.scaleDown, errorBuilder: onError);
